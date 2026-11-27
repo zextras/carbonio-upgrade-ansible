@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 ### Features 
 * Removed the obsolete carbonio-license-service package from the upgrade playbook.
 * Added optional Carbonio TURN Server support during upgrades, including inventory validation, package installation, and configuration of the public IP address and hostname while preserving existing settings.
+* Removed the installation of the obsolete carbonio-license-service package and added automatic removal if it is already installed.
 
 
 ### Bug Fixes

@@ -22,6 +22,8 @@ An Ansible role to upgrade Zextras Carbonio infrastructures.
     - `inventoryname_ldap_password`
 - The netaddr Python module (installed automatically by Ansible on the control node — if you're running Ansible from a Python virtual environment, install it manually with pip install netaddr inside that venv). Used to validate inventory hostnames, domains, and IP addresses.
 - If `videoServers` is defined in your inventory, `workStreamServers` must also be defined — the playbook validates this and will fail otherwise.
+- The `turnServers` group must be present in the inventory, even if TURN Server is not required (in which case it can be left empty).
+- If TURN Server is required, at least one Video Server must be defined in the `videoServers` group. TURN Server must not be deployed on nodes hosting Carbonio Proxy.
 
 ## Upgrade Confirmation
 

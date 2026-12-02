@@ -9,8 +9,10 @@
 # 3) service-discover agent, sidecars, proxyServers
 # 4) service-discover agent, sidecars, mtaServers
 # 5) service-discover agent, sidecars, files/docs
-# 7) service-discover agent, sidecars, workStreamServers
+# 6) service-discover agent, sidecars, workStreamServers
 # 7) service-discover agent, sidecars, videoserver
+# TURN Server services are restarted during the upgrade phase
+# of the node on which they are deployed.
 
 ### Detect Patroni and restart the right service (Ubuntu/Debian)
 - name: Check if patroni is installed [Ubuntu]
@@ -450,6 +452,30 @@
   tags:
     - restart-carbonio-services
     - videoServers
+
+### TURN servers: restart all TURN Server units (only enabled units)
+- name: Get all TURN Server services
+  become: true
+  ansible.builtin.shell:
+    cmd: "set -o pipefail && systemctl list-unit-files --state=enabled | awk '/^carbonio-turn-server/ {print $1}'"
+    executable: /bin/bash
+  register: turnserver_services_in_memory
+  changed_when: false
+  when: inventory_hostname in groups['turnServers']
+  tags:
+    - restart-carbonio-services
+    - turnServers
+
+- name: Restart carbonio TURN servers
+  become: true
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: restarted
+  when: inventory_hostname in groups['turnServers']
+  loop: "{{ turnserver_services_in_memory.stdout_lines }}"
+  tags:
+    - restart-carbonio-services
+    - turnServers
 
 # Remove the flag on all hosts (final hygiene)
 - name: Remove restart file

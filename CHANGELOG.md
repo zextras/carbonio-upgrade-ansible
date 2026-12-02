@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
 
 
 ### Features 
-* Added optional Carbonio TURN Server support during upgrades, including inventory validation, package installation, and configuration of the public IP address and hostname while preserving existing settings.
+* Added support for upgrading existing Carbonio TURN Server deployments, including inventory validation and service restart without installing or reconfiguring TURN Server.
 * Removed the installation of the obsolete carbonio-license-service package and added automatic removal if it is already installed.
 
 

@@ -61,7 +61,6 @@
   gather_facts: true
   roles:
     - ../roles/upgrade_carbonio_packages
-    - ../roles/install_new_packages
     - ../roles/post_carbonio_packages_upgrade
 
 - name: Upgrade Files servers
@@ -97,7 +96,6 @@
   gather_facts: true
   roles:
     - ../roles/upgrade_carbonio_packages
-    - ../roles/install_new_packages
     - ../roles/post_carbonio_packages_upgrade
 
 - name: Upgrade remaining Carbonio servers
@@ -106,7 +104,6 @@
   gather_facts: true
   roles:
     - ../roles/upgrade_carbonio_packages
-    - ../roles/install_new_packages
     - ../roles/post_carbonio_packages_upgrade
 
 - name: Verify Carbonio services after upgrade

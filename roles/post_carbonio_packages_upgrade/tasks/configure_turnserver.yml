@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: Zextras <https://www.zextras.com>
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+---
+- name: Check if external IP address is configured for TURN Server
+  become: true
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -Eq
+      - '^[[:blank:]]*external-ip[[:blank:]]*=[[:blank:]]*[^[:blank:]#]'
+      - /etc/carbonio/turn-server/turnserver.conf
+  register: turn_external_ip
+  changed_when: false
+  failed_when: turn_external_ip.rc not in [0, 1]
+  when: inventory_hostname in groups['turnServers']
+  tags:
+    - carbonio-turnserver-config
+
+- name: Configure external IP address for TURN Server
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/carbonio/turn-server/turnserver.conf
+    regexp: '^\s*#?\s*external-ip\s*='
+    line: 'external-ip={{ public_ip_address }}'
+  when:
+    - inventory_hostname in groups['turnServers']
+    - turn_external_ip.rc == 1
+  tags:
+    - carbonio-turnserver-config
+
+- name: Check if public hostname is configured for TURN Server
+  become: true
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -Eq
+      - '^[[:blank:]]*carbonio\.service\.hostname[[:blank:]]*=[[:blank:]]*[^[:blank:]#]'
+      - /etc/carbonio/turn-server-auth/config.properties
+  register: turn_public_hostname
+  changed_when: false
+  failed_when: turn_public_hostname.rc not in [0, 1]
+  when: inventory_hostname in groups['turnServers']
+  tags:
+    - carbonio-turnserver-config
+
+- name: Configure public hostname for TURN Server
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/carbonio/turn-server-auth/config.properties
+    regexp: '^\s*#?\s*carbonio\.service\.hostname\s*='
+    line: 'carbonio.service.hostname={{ pubHostname }}'
+  when:
+    - inventory_hostname in groups['turnServers']
+    - turn_public_hostname.rc == 1
+  tags:
+    - carbonio-turnserver-config

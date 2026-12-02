@@ -38,19 +38,6 @@
   tags:
     - check-inventory-values
 
-- name: Validate public_ip_address for video servers
-  ansible.builtin.assert:
-    that:
-      - public_ip_address is defined
-      - (public_ip_address | ansible.utils.ipaddr('address')) is truthy
-    fail_msg: >-
-      Invalid syntax for 'public_ip_address': '{{ public_ip_address | default("") }}'.
-      Video servers must define a valid IP address.
-      Example: 192.0.2.10
-  when: inventory_hostname in (groups['videoServers'] | default([]))
-  tags:
-    - check-inventory-values
-
 - name: Validate pubHostname for TURN servers
   ansible.builtin.assert:
     that:

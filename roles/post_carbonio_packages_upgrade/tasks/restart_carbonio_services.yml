@@ -9,8 +9,10 @@
 # 3) service-discover agent, sidecars, proxyServers
 # 4) service-discover agent, sidecars, mtaServers
 # 5) service-discover agent, sidecars, files/docs
-# 7) service-discover agent, sidecars, workStreamServers
-# 7) service-discover agent, sidecars, videoserver, turnserver
+# 6) service-discover agent, sidecars, workStreamServers
+# 7) service-discover agent, sidecars, videoserver
+# TURN Server services are restarted during the upgrade phase
+# of the node on which they are deployed.
 
 ### Detect Patroni and restart the right service (Ubuntu/Debian)
 - name: Check if patroni is installed [Ubuntu]

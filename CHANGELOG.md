@@ -13,6 +13,7 @@ All notable changes to this project will be documented in this file.
 
 ### Bug Fixes
 * Added a warning when the maximum licensed Carbonio version cannot be determined during the upgrade pre-checks.
+* Fixed Ubuntu repository detection.
 
 
 ### [26.9.0] (2026-10-15)

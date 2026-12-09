@@ -16,11 +16,3 @@
   when: 
     - inventory_hostname in groups['masterDirectoryServers'] or inventory_hostname in groups['applicationServers']
     - "'carbonio-license-service' in ansible_facts.packages"
-
-- name: Remove obsolete Carbonio License service HCL files
-  become: true
-  ansible.builtin.file:
-    path: "/etc/zextras/service-discover/carbonio-license.hcl"
-    state: absent
-  when: 
-    - inventory_hostname in groups['masterDirectoryServers'] or inventory_hostname in groups['applicationServers']

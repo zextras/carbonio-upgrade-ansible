@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 * Added a warning when the maximum licensed Carbonio version cannot be determined during the upgrade pre-checks.
 * Fixed Ubuntu repository detection.
 * Removed the temporary carbonio-avdb-updater startup workaround for multi-mailbox deployments, as it is no longer required.
+* Detached init.d service restarts (zmcontrol, zmmailboxdctl) from the Ansible session, so mailboxd no longer stops after the upgrade on Ubuntu 22.04 and RHEL 8.
 
 
 ### [26.9.0] (2026-10-15)

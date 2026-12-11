@@ -72,7 +72,12 @@
   become: true
   become_method: su
   become_user: zextras
-  ansible.builtin.command: /opt/zextras/bin/zmcontrol restart
+  # setsid --wait detaches the restarted daemons from the task's session (no
+  # SIGHUP when it closes); chdir keeps them off Ansible's temporary working
+  # directory, deleted when the task ends (CO-4705).
+  ansible.builtin.command:
+    argv: [setsid, --wait, /opt/zextras/bin/zmcontrol, restart]
+    chdir: /opt/zextras
   register: zm_status
   changed_when: zm_status.rc == 0
   when: 
